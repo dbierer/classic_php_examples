@@ -12,9 +12,8 @@ if (!is_readable($pdfPath)) {
 }
 
 $eol      = "\r\n";
-$boundary = 'b_' . bin2hex(random_bytes(16));
 $fileName = basename($pdfPath);
-$pdfData  = chunk_split(base64_encode(file_get_contents($pdfPath)));
+$boundary = 'b_' . bin2hex(random_bytes(16));
 
 // Headers
 $headers  = "From: $from" . $eol;
@@ -33,7 +32,7 @@ $body .= "--$boundary" . $eol;
 $body .= "Content-Type: application/pdf; name=\"$fileName\"" . $eol;
 $body .= "Content-Transfer-Encoding: base64" . $eol;
 $body .= "Content-Disposition: attachment; filename=\"$fileName\"" . $eol . $eol;
-$body .= $pdfData . $eol;
+$body .= chunk_split(base64_encode(file_get_contents($pdfPath))) . $eol;
 
 // Closing boundary
 $body .= "--$boundary--";
